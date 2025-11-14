@@ -1,0 +1,143 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 16,
+    "patch": 3
+  },
+  "configurePresets": [
+    {
+      "name": "vcpkg-base",
+      "hidden": true,
+      "description": "Base preset with vcpkg configuration",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": {
+          "type": "FILEPATH",
+          "value": "$env{HOME}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+        },
+        "VCPKG_MANIFEST_MODE": "ON"
+      }
+    },
+    {
+      "name": "radioconda-base",
+      "hidden": true,
+      "description": "Base preset for Radioconda integration",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "$env{CONDA_PREFIX}",
+        "Python3_EXECUTABLE": "$env{CONDA_PREFIX}/bin/python",
+        "Python3_ROOT_DIR": "$env{CONDA_PREFIX}"
+      }
+    },
+    {
+      "name": "vcpkg-radioconda-minimal",
+      "displayName": "vcpkg + Radioconda (Minimal)",
+      "description": "Minimal build with vcpkg C++ libs and Radioconda Python - no GUI, basic audio/zeromq",
+      "inherits": ["vcpkg-base", "radioconda-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_FEATURES": "audio;zeromq;sndfile"
+      }
+    },
+    {
+      "name": "vcpkg-radioconda-standard",
+      "displayName": "vcpkg + Radioconda (Standard)",
+      "description": "Standard build with Qt GUI, audio, ZeroMQ, and common features",
+      "inherits": ["vcpkg-base", "radioconda-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_FEATURES": "qtgui;audio;zeromq;sndfile;vocoder"
+      }
+    },
+    {
+      "name": "vcpkg-radioconda-sdr",
+      "displayName": "vcpkg + Radioconda (SDR)",
+      "description": "SDR-focused build with UHD, SoapySDR, IIO, and Qt GUI",
+      "inherits": ["vcpkg-base", "radioconda-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_FEATURES": "qtgui;audio;zeromq;uhd;soapy;iio;sndfile;vocoder"
+      }
+    },
+    {
+      "name": "vcpkg-radioconda-full",
+      "displayName": "vcpkg + Radioconda (Full)",
+      "description": "Full-featured build with all optional components",
+      "inherits": ["vcpkg-base", "radioconda-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_FEATURES": "full"
+      }
+    },
+    {
+      "name": "vcpkg-radioconda-dev",
+      "displayName": "vcpkg + Radioconda (Development)",
+      "description": "Development build with debug symbols and testing enabled",
+      "inherits": ["vcpkg-base", "radioconda-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "VCPKG_MANIFEST_FEATURES": "qtgui;audio;zeromq;sndfile;testing",
+        "ENABLE_TESTING": "ON",
+        "ENABLE_GR_LOG": "ON"
+      }
+    },
+    {
+      "name": "vcpkg-only",
+      "displayName": "vcpkg Only (No Conda)",
+      "description": "Build using only vcpkg for all dependencies (Python from system)",
+      "inherits": "vcpkg-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_FEATURES": "qtgui;audio;zeromq;sndfile",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/install"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "vcpkg-radioconda-minimal",
+      "configurePreset": "vcpkg-radioconda-minimal",
+      "displayName": "Build Minimal",
+      "jobs": 0
+    },
+    {
+      "name": "vcpkg-radioconda-standard",
+      "configurePreset": "vcpkg-radioconda-standard",
+      "displayName": "Build Standard",
+      "jobs": 0
+    },
+    {
+      "name": "vcpkg-radioconda-sdr",
+      "configurePreset": "vcpkg-radioconda-sdr",
+      "displayName": "Build SDR",
+      "jobs": 0
+    },
+    {
+      "name": "vcpkg-radioconda-full",
+      "configurePreset": "vcpkg-radioconda-full",
+      "displayName": "Build Full",
+      "jobs": 0
+    },
+    {
+      "name": "vcpkg-radioconda-dev",
+      "configurePreset": "vcpkg-radioconda-dev",
+      "displayName": "Build Development",
+      "jobs": 0
+    },
+    {
+      "name": "vcpkg-only",
+      "configurePreset": "vcpkg-only",
+      "displayName": "Build vcpkg-only",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "vcpkg-radioconda-dev",
+      "configurePreset": "vcpkg-radioconda-dev",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

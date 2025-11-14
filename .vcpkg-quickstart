@@ -1,0 +1,76 @@
+#!/bin/bash
+# GNU Radio vcpkg + Radioconda Quick Start
+# This script helps you get started with building GNU Radio using vcpkg and Radioconda
+
+set -e
+
+echo "=== GNU Radio vcpkg + Radioconda Quick Start ==="
+echo ""
+
+# Check if Radioconda is active
+if [ -z "$CONDA_PREFIX" ]; then
+    echo "❌ Error: No conda environment is active!"
+    echo "Please activate your Radioconda environment first:"
+    echo "  conda activate base"
+    exit 1
+fi
+
+echo "✓ Conda environment active: $CONDA_PREFIX"
+
+# Check for vcpkg
+if [ ! -f "$HOME/vcpkg/vcpkg" ]; then
+    echo "❌ Error: vcpkg not found at $HOME/vcpkg/"
+    echo ""
+    echo "To install vcpkg:"
+    echo "  git clone https://github.com/microsoft/vcpkg.git ~/vcpkg"
+    echo "  ~/vcpkg/bootstrap-vcpkg.sh"
+    exit 1
+fi
+
+echo "✓ vcpkg found at $HOME/vcpkg"
+
+# Check Python packages
+echo ""
+echo "Checking Python dependencies..."
+MISSING_PKGS=""
+
+for pkg in numpy scipy matplotlib mako pyyaml packaging; do
+    if ! python -c "import $pkg" 2>/dev/null; then
+        MISSING_PKGS="$MISSING_PKGS $pkg"
+    fi
+done
+
+if [ ! -z "$MISSING_PKGS" ]; then
+    echo "❌ Missing Python packages:$MISSING_PKGS"
+    echo ""
+    echo "Install with:"
+    echo "  conda install numpy scipy matplotlib mako pyyaml packaging click click-plugins jsonschema pyqt"
+    exit 1
+fi
+
+echo "✓ Python dependencies installed"
+
+# Show available presets
+echo ""
+echo "=== Available CMake Presets ==="
+echo ""
+echo "1. vcpkg-radioconda-minimal   - No GUI, basic features (audio, zeromq)"
+echo "2. vcpkg-radioconda-standard  - Standard with Qt GUI (recommended)"
+echo "3. vcpkg-radioconda-sdr       - SDR hardware support (UHD, SoapySDR, IIO)"
+echo "4. vcpkg-radioconda-full      - All features enabled"
+echo "5. vcpkg-radioconda-dev       - Development build with tests"
+echo ""
+echo "=== Quick Build Commands ==="
+echo ""
+echo "For standard build with Qt GUI:"
+echo "  cmake --preset vcpkg-radioconda-standard"
+echo "  cmake --build --preset vcpkg-radioconda-standard"
+echo "  cmake --build build/vcpkg-radioconda-standard --target install"
+echo ""
+echo "For SDR hardware support (UHD, SoapySDR, PlutoSDR):"
+echo "  cmake --preset vcpkg-radioconda-sdr"
+echo "  cmake --build --preset vcpkg-radioconda-sdr"
+echo "  cmake --build build/vcpkg-radioconda-sdr --target install"
+echo ""
+echo "For more information, see: VCPKG_SETUP.md"
+echo ""

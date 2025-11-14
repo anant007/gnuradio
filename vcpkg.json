@@ -1,0 +1,220 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "gnuradio",
+  "version-semver": "3.10.0",
+  "description": "GNU Radio is a free & open-source software development toolkit that provides signal processing blocks to implement software radios",
+  "homepage": "https://gnuradio.org/",
+  "license": "GPL-3.0-or-later",
+  "supports": "!(uwp | emscripten)",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    {
+      "name": "boost",
+      "version>=": "1.69.0",
+      "default-features": false,
+      "features": [
+        "date-time",
+        "program-options",
+        "regex",
+        "thread"
+      ]
+    },
+    {
+      "name": "boost",
+      "version>=": "1.69.0",
+      "default-features": false,
+      "platform": "windows",
+      "features": [
+        "atomic",
+        "chrono"
+      ]
+    },
+    {
+      "name": "volk",
+      "version>=": "2.4.1"
+    },
+    {
+      "name": "fftw3",
+      "version>=": "3.0.0",
+      "default-features": false,
+      "features": [
+        "threads"
+      ]
+    },
+    {
+      "name": "gmp",
+      "platform": "!windows"
+    },
+    {
+      "name": "mpir",
+      "platform": "windows"
+    },
+    {
+      "name": "spdlog"
+    },
+    {
+      "name": "pybind11",
+      "version>=": "2.4.0"
+    },
+    {
+      "name": "fmt"
+    }
+  ],
+  "features": {
+    "testing": {
+      "description": "Build unit tests",
+      "dependencies": [
+        {
+          "name": "boost",
+          "default-features": false,
+          "features": [
+            "unit-test-framework"
+          ]
+        }
+      ]
+    },
+    "qtgui": {
+      "description": "Enable Qt-based GUI components (gr-qtgui)",
+      "dependencies": [
+        {
+          "name": "qt5",
+          "default-features": false,
+          "features": [
+            "qtbase"
+          ]
+        },
+        {
+          "name": "qwt",
+          "version>=": "6.1.0"
+        },
+        "opengl"
+      ]
+    },
+    "audio": {
+      "description": "Enable audio I/O support (gr-audio)",
+      "dependencies": [
+        {
+          "name": "portaudio",
+          "platform": "!osx"
+        },
+        {
+          "name": "alsa",
+          "platform": "linux"
+        },
+        {
+          "name": "jack2",
+          "platform": "linux"
+        }
+      ]
+    },
+    "zeromq": {
+      "description": "Enable ZeroMQ messaging support (gr-zeromq)",
+      "dependencies": [
+        "zeromq",
+        "cppzmq"
+      ]
+    },
+    "uhd": {
+      "description": "Enable USRP Hardware Driver support (gr-uhd)",
+      "dependencies": [
+        {
+          "name": "uhd",
+          "version>=": "3.15.0"
+        }
+      ]
+    },
+    "soapy": {
+      "description": "Enable SoapySDR support (gr-soapy)",
+      "dependencies": [
+        {
+          "name": "soapysdr",
+          "version>=": "0.7.2"
+        }
+      ]
+    },
+    "iio": {
+      "description": "Enable Industrial I/O support (gr-iio)",
+      "dependencies": [
+        "libiio"
+      ]
+    },
+    "vocoder": {
+      "description": "Enable voice encoder/decoder support (gr-vocoder)",
+      "dependencies": [
+        "codec2",
+        "libgsm"
+      ]
+    },
+    "wavelet": {
+      "description": "Enable wavelet transform support (gr-wavelet)",
+      "dependencies": [
+        "gsl"
+      ]
+    },
+    "fec": {
+      "description": "Enable forward error correction with GSL (gr-fec)",
+      "dependencies": [
+        "gsl"
+      ]
+    },
+    "video-sdl": {
+      "description": "Enable SDL video support (gr-video-sdl)",
+      "dependencies": [
+        "sdl1"
+      ]
+    },
+    "sndfile": {
+      "description": "Enable WAV file I/O support in gr-blocks",
+      "dependencies": [
+        "libsndfile"
+      ]
+    },
+    "controlport": {
+      "description": "Enable ControlPort remote control features",
+      "dependencies": [
+        {
+          "name": "thrift",
+          "version>=": "0.13.0"
+        }
+      ]
+    },
+    "doxygen": {
+      "description": "Build API documentation",
+      "dependencies": [
+        {
+          "name": "doxygen",
+          "host": true
+        }
+      ]
+    },
+    "full": {
+      "description": "Enable all optional features",
+      "dependencies": [
+        {
+          "name": "gnuradio",
+          "features": [
+            "qtgui",
+            "audio",
+            "zeromq",
+            "uhd",
+            "soapy",
+            "iio",
+            "vocoder",
+            "wavelet",
+            "fec",
+            "video-sdl",
+            "sndfile",
+            "controlport"
+          ]
+        }
+      ]
+    }
+  }
+}
