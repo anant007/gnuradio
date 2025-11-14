@@ -82,6 +82,36 @@
       }
     },
     {
+      "name": "radioconda-only",
+      "displayName": "Radioconda Only (RECOMMENDED)",
+      "description": "Use only Radioconda libraries - no vcpkg. Avoids library conflicts.",
+      "inherits": "radioconda-base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "ENABLE_GR_QTGUI": "ON",
+        "ENABLE_GR_AUDIO": "ON",
+        "ENABLE_GR_ZEROMQ": "ON",
+        "ENABLE_GR_UHD": "ON",
+        "ENABLE_GR_SOAPY": "ON"
+      }
+    },
+    {
+      "name": "radioconda-minimal",
+      "displayName": "Radioconda Minimal (No GUI)",
+      "description": "Minimal Radioconda build without Qt GUI",
+      "inherits": "radioconda-base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{CONDA_PREFIX}",
+        "ENABLE_GR_QTGUI": "OFF",
+        "ENABLE_GR_AUDIO": "ON",
+        "ENABLE_GR_ZEROMQ": "ON"
+      }
+    },
+    {
       "name": "vcpkg-only",
       "displayName": "vcpkg Only (No Conda)",
       "description": "Build using only vcpkg for all dependencies (Python from system)",
@@ -94,6 +124,18 @@
     }
   ],
   "buildPresets": [
+    {
+      "name": "radioconda-only",
+      "configurePreset": "radioconda-only",
+      "displayName": "Build Radioconda-only (Linux)",
+      "jobs": 0
+    },
+    {
+      "name": "radioconda-minimal",
+      "configurePreset": "radioconda-minimal",
+      "displayName": "Build Radioconda Minimal",
+      "jobs": 0
+    },
     {
       "name": "vcpkg-radioconda-minimal",
       "configurePreset": "vcpkg-radioconda-minimal",
